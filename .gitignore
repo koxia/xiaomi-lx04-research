@@ -1,0 +1,9 @@
+# 备份和设备身份文件一律不上传
+backup/
+*.bin
+*.img
+hwparam.json
+SHA256SUMS.txt
+_tools/
+venv/
+.DS_Store
