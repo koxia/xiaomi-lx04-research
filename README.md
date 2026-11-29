@@ -10,6 +10,29 @@
 2. 让音箱开机后显示自己的界面。
 3. 之后可以在不同桌面之间切换，并安装自己需要的 APK。
 
+## 硬件约束
+
+**本项目不对硬件做任何改动。** 包括但不限于：
+- 不更换存储芯片（eMMC）来扩容；
+- 不焊接、不改装任何元件；
+- 不加装外接存储或扩展板。
+
+所有目标都必须在原厂硬件上完成。这意味着可用的存储和内存是固定的，应用和数据的规模要以此为前提规划。
+
+## 设备的存储和内存
+
+| 项目 | 数值 | 来源 |
+|---|---|---|
+| eMMC 用户区总容量 | 约 3.5 GiB（`0xe2000000` 字节） | 本机备份的 GPT 数据 |
+| `userdata`（用户数据区，装应用和数据） | 约 1.06 GiB（`0x43f80000` 字节） | 本机备份的 GPT 数据 |
+| `system_a` / `system_b` | 各约 896 MiB | 本机备份的 GPT 数据 |
+| `vendor_a` / `vendor_b` | 各 256 MiB | 本机备份的 GPT 数据 |
+| 运行内存（RAM） | 社区实测约 1 GB，**尚未在本机确认** | 社区仓库 `Orbick/-LX04-` 的记录 |
+
+- 原机的可用应用空间只有约 1 GiB，安装大量 APK 会受限。
+- 出厂标称的存储为 4 GB，实际 eMMC 用户区约 3.5 GiB。
+- 运行内存需要设备在 ADB 模式下通过 `/proc/meminfo` 确认。
+
 ## 目前状态
 
 | 项目 | 状态 |
@@ -18,6 +41,7 @@
 | 读取 GPT 分区表 | 已完成 |
 | 备份全部分区 | 已完成（只读，本地保存，**不公开**） |
 | 备份 preloader 引导区 | 已完成（本地保存，**不公开**） |
+| 确认运行内存（RAM） | 待实测（需要 ADB） |
 | 写入、刷机、解锁 | 未开始 |
 
 ## 文件说明
@@ -46,48 +70,3 @@
 ## 免责声明
 
 刷机和分区写入可能导致设备无法启动、失去保修或数据丢失。本仓库内容仅供研究参考，所有操作风险自负。
-
----
-
-# Xiaomi Xiaoai Touch Speaker LX04 Research Notes (English)
-
-This is a public research log: identifying the LX04 over USB, reading the partition table, backing up partitions, and planning how to run a custom home screen and install your own APKs.
-
-## Goals
-
-1. Keep a full read-only backup of the original device (no writes).
-2. Boot into a custom UI.
-3. Later, switch between launchers and install the APKs you need.
-
-## Status
-
-| Item | Status |
-|---|---|
-| Device detection (USB, MediaTek BROM mode) | Done |
-| Read GPT partition table | Done |
-| Full partition backup | Done (read-only, kept locally, **not published**) |
-| Preloader boot backup | Done (kept locally, **not published**) |
-| Write, flash, unlock | Not started |
-
-## Files
-
-| Path | Content |
-|---|---|
-| `README.md` | This file (Chinese, default). |
-| `docs/README.en.md` | English version. |
-| `docs/process.md` | Full process from detection to backup, with problems and fixes. |
-| `docs/gpt-layout.md` | Partition layout (names, offsets, sizes), no device identifiers. |
-| `docs/tools.md` | Tools, versions, environment setup, common commands. |
-| `docs/roadmap.md` | Next goals, possible routes, and risks. |
-| `docs/references.md` | Third-party projects and guides referenced. |
-| `.gitignore` | Excludes backups, device identity files, and third-party sources. |
-
-## Not included
-
-These stay local and are **not uploaded**: partition images (`.bin`) and preloader boot images; `proinfo`/`nvram` and other identity or wireless parameter partitions; serial numbers, ME_ID, SOC_ID; third-party firmware and tool sources.
-
-To reproduce, use your own device and make your own backup.
-
-## Disclaimer
-
-Flashing or writing partitions can brick the device, void warranty, or cause data loss. This content is for research reference only. Use at your own risk.
