@@ -1,6 +1,6 @@
 # 小米小爱触屏音箱 LX04 研究记录
 
-[English](README.en.md) | 中文
+[English](docs/README.en.md) | 中文
 
 这是一份公开的研究记录，记录如何在本机识别 LX04、读取分区表、备份分区，以及后续让音箱运行第三方桌面和安装自己需要的 APK 的规划。
 
@@ -25,7 +25,7 @@
 | 路径 | 内容 |
 |---|---|
 | `README.md` | 本文件（中文，默认）。 |
-| `README.en.md` | 英文版说明。 |
+| `docs/README.en.md` | 英文版说明。 |
 | `docs/process.md` | 从识别到备份的完整过程，包括遇到的问题和解决办法。 |
 | `docs/gpt-layout.md` | 设备的分区布局（名称、偏移、大小），不含任何设备标识。 |
 | `docs/tools.md` | 本次使用的工具、版本、环境配置和常用命令。 |
@@ -74,7 +74,7 @@ This is a public research log: identifying the LX04 over USB, reading the partit
 | Path | Content |
 |---|---|
 | `README.md` | This file (Chinese, default). |
-| `README.en.md` | English version. |
+| `docs/README.en.md` | English version. |
 | `docs/process.md` | Full process from detection to backup, with problems and fixes. |
 | `docs/gpt-layout.md` | Partition layout (names, offsets, sizes), no device identifiers. |
 | `docs/tools.md` | Tools, versions, environment setup, common commands. |

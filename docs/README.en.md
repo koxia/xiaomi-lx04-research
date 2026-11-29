@@ -1,6 +1,6 @@
 # Xiaomi Xiaoai Touch Speaker LX04 Research Notes
 
-[中文](README.md) | English
+[中文](../README.md) | English
 
 This is a public research log: identifying the LX04 over USB, reading the partition table, backing up partitions, and planning how to run a custom home screen and install your own APKs.
 
@@ -24,8 +24,8 @@ This is a public research log: identifying the LX04 over USB, reading the partit
 
 | Path | Content |
 |---|---|
-| `README.md` | Chinese version (default). |
-| `README.en.md` | This file (English). |
+| `README.md` | Chinese version (default), at the repository root. |
+| `docs/README.en.md` | This file (English). |
 | `docs/process.md` | Full process from detection to backup, with problems and fixes. |
 | `docs/gpt-layout.md` | Partition layout (names, offsets, sizes), no device identifiers. |
 | `docs/tools.md` | Tools, versions, environment setup, common commands. |
